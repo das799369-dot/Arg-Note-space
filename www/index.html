@@ -1,0 +1,135 @@
+<!DOCTYPE html><html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,interactive-widget=resizes-content"><meta name="theme-color" content="#4f46e5"><link rel="manifest" href="manifest.json"><link rel="icon" href="icon-192.png"><title>ARG Note Space</title>
+<style>
+:root{--bg:#f4f5ff;--card:#fff;--tx:#1e1b4b;--mu:#6b7280;--pr:#4f46e5;--bd:#e0e2f5;--me:#e8e6ff}
+body.dark{--bg:#0f1021;--card:#1b1c36;--tx:#eef0ff;--mu:#9aa0c8;--pr:#818cf8;--bd:#2c2e55;--me:#2a2b57}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:system-ui,sans-serif;background:var(--bg);color:var(--tx)}
+header{background:linear-gradient(135deg,#4f46e5,#9333ea);color:#fff;padding:10px 12px 12px;border-radius:0 0 22px 22px;position:sticky;top:0;z-index:3}
+.top{display:flex;align-items:center;gap:8px}
+.logo{font-size:24px;background:#fff3;border-radius:10px;padding:2px 7px}
+h1{margin:0;font-size:18px;flex:1;line-height:1.1}h1 small{display:block;font-size:11px;opacity:.85;font-weight:400}
+.ic{background:#fff3;border:0;color:#fff;font-size:17px;border-radius:50%;width:36px;height:36px}
+#q{width:100%;margin-top:10px;padding:10px 14px;border-radius:24px;border:0;font-size:15px;background:#fff;color:#222}
+.chips{display:flex;gap:8px;padding:10px 12px 2px;overflow-x:auto}
+.chip{white-space:nowrap;padding:8px 14px;border-radius:20px;border:1.5px solid var(--pr);background:var(--card);color:var(--pr);font-size:14px}
+.chip.on{background:var(--pr);color:#fff}
+#main{padding:10px 12px 150px}
+.bub{max-width:88%;margin:6px 0 6px auto;background:var(--me);border-radius:16px 16px 4px 16px;padding:10px 12px;user-select:none;-webkit-user-select:none;word-break:break-word;white-space:pre-wrap}
+.bub small{display:block;color:var(--mu);font-size:11px;text-align:right;margin-top:4px}
+.bub img,.bub video{max-width:100%;border-radius:10px;display:block}.bub audio{width:240px;max-width:100%}
+.card{background:var(--card);border:1px solid var(--bd);border-left:5px solid var(--pr);border-radius:16px;padding:14px;margin:8px 0;box-shadow:0 2px 8px #0001;user-select:none;-webkit-user-select:none}
+.card p{margin:4px 0 0;color:var(--mu)}
+.big{width:100%;padding:14px;border:2px dashed var(--pr);background:transparent;color:var(--pr);border-radius:16px;font-size:16px;margin:6px 0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sc{border-radius:18px;padding:18px 12px;color:#fff;font-size:16px;text-align:center;user-select:none;-webkit-user-select:none}
+.sc b{display:block;font-size:30px}
+.empty{text-align:center;color:var(--mu);padding:40px 0}
+#bot{position:fixed;left:0;right:0;bottom:0;z-index:4;background:linear-gradient(transparent,var(--bg) 30%);padding:12px 10px 8px}
+.dock{display:flex;gap:6px;align-items:flex-end;background:var(--card);border:1px solid var(--bd);border-radius:28px;padding:6px;box-shadow:0 6px 20px #0003;max-width:600px;margin:0 auto}
+.dock textarea{flex:1;border:0;background:transparent;color:var(--tx);font:inherit;resize:none;max-height:110px;height:42px;padding:9px 4px;margin:0;outline:0}
+.rb{width:44px;height:44px;border:0;border-radius:50%;background:linear-gradient(135deg,#4f46e5,#9333ea);color:#fff;font-size:19px;flex:none}
+.rb.g{background:transparent;color:var(--pr);font-size:26px}
+.al{display:block;margin:8px auto 0;background:var(--card);color:var(--pr);border:1.5px solid var(--pr);border-radius:20px;padding:6px 18px;font-size:13px}
+.al.on{background:var(--pr);color:#fff}
+.ov{display:none;position:fixed;inset:0;z-index:8;background:var(--bg);flex-direction:column}
+.ov.show{display:flex}
+.obar{display:flex;gap:8px;align-items:center;padding:10px;background:var(--card);border-bottom:1px solid var(--bd)}
+.obar input{margin:0}.body{flex:1;overflow:auto;padding:10px}
+.tb{display:flex;gap:6px;padding:8px;background:var(--card);border-top:1px solid var(--bd)}
+.tb button{flex:1;padding:11px 2px;border:0;border-radius:12px;background:var(--pr);color:#fff;font-size:13px}
+input,select,textarea{font:inherit;padding:10px;border-radius:12px;border:1.5px solid var(--bd);background:var(--card);color:var(--tx);width:100%;margin:6px 0}
+table{border-collapse:collapse}td{padding:2px}td input{width:110px;margin:0;padding:8px}td input.h{font-weight:700;background:var(--bd)}
+.x{border:0;background:#e11d4822;color:#e11d48;border-radius:8px;width:100%;min-width:30px;padding:4px}
+#sh{display:none;position:fixed;inset:0;z-index:9;background:#0008;align-items:flex-end}#sh.show{display:flex}
+.box{background:var(--card);width:100%;max-width:560px;margin:auto auto 0;border-radius:22px 22px 0 0;padding:16px}
+.b{display:block;width:100%;padding:13px;margin:8px 0;border:0;border-radius:14px;background:var(--pr);color:#fff;font-size:15px}
+.b.g{background:transparent;color:var(--pr);border:1.5px solid var(--pr)}.b.red{background:#e11d48}
+#alarm{display:none;position:fixed;inset:0;z-index:12;background:#1e1b4bf5;align-items:center;justify-content:center;overflow:auto}
+#alarm.show{display:flex}.ab{color:#fff;text-align:center;padding:24px;width:100%;max-width:420px}.ab p{font-size:20px;white-space:pre-wrap}
+</style></head><body>
+<style>
+header{background:linear-gradient(135deg,var(--g1),var(--g2));color:var(--hc)}
+.ic{background:var(--ib);color:var(--hc)}
+.rb{background:linear-gradient(135deg,var(--b1),var(--b2))}
+#q{border:1px solid #0002}#main{padding-bottom:175px}
+.nav{display:flex;max-width:600px;margin:8px auto 0;background:var(--card);border:1px solid var(--bd);border-radius:20px;overflow:hidden}
+.nav button{flex:1;border:0;background:transparent;color:var(--mu);padding:7px 0;font-size:12px}
+.nav button span{display:block;font-size:20px}.nav button.on{color:var(--pr);font-weight:700}
+.sw{display:flex;gap:10px;flex-wrap:wrap;margin:8px 0}
+.dot{width:44px;height:44px;border-radius:50%;border:3px solid transparent;box-shadow:inset 0 0 0 1px #0003}
+.dot.on{border-color:var(--tx)}
+.opt{display:block;width:100%;text-align:left;padding:12px;margin:5px 0;border:1.5px solid var(--bd);background:var(--card);color:var(--tx);border-radius:12px;font-size:15px}
+.opt.on{border-color:var(--pr);background:var(--me)}h4{margin:18px 0 6px}
+</style>
+<header><div class="top"><button class="ic" id="bk" onclick="back()" style="display:none">←</button><span class="logo">📒</span><h1 id="ttl"></h1><button class="ic" onclick="nextTh()">🎨</button><button class="ic" id="mode" onclick="theme()">🌙</button></div>
+<input id="q" oninput="Q=this.value.toLowerCase();render()" onfocus="$('#bot').style.display='none'" onblur="$('#bot').style.display=''"></header>
+<div class="chips" id="chips"></div><div id="main"></div>
+<div id="bot"><div class="dock" id="dock"><button class="rb g" id="pl" onclick="plus()">＋</button><textarea id="tx" rows="1" oninput="tg()"></textarea><button class="rb" id="sm" onclick="sendBtn()">🎙️</button></div><div class="nav" id="nav"></div></div>
+<div class="ov" id="ed"></div><div id="sh" onclick="if(event.target==this)cs()"></div><div id="alarm"></div><input type="file" id="fi" hidden multiple onchange="addF(this)"><input type="file" id="fs" accept="audio/*" hidden onchange="addS(this)">
+<script>
+const $=s=>document.querySelector(s),uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,5);
+const DEF={items:[],tables:[],secs:[],rems:[],dark:0,th:'violet',lang:'bn',snd:'classic'};
+let D=Object.assign({},DEF,JSON.parse(localStorage.getItem('arg2')||'null')||{});
+const save=()=>localStorage.setItem('arg2',JSON.stringify(D));
+let v='notes',S='',Q='',rec,chunks,rcOn=0,rc,ctx,ringT,vibT,ringA,cur,T,R,lp,lpd,SH,sx=0,sy=0;
+const esc=s=>String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const LOC={bn:'bn-BD',hi:'hi-IN',en:'en-US'};
+const fmt=x=>new Date(x).toLocaleString(LOC[D.lang],{dateStyle:'medium',timeStyle:'short'});
+const idb=new Promise(r=>{const q=indexedDB.open('argm',1);q.onupgradeneeded=()=>q.result.createObjectStore('m');q.onsuccess=()=>r(q.result)});
+const mput=async(k,b)=>{const d=await idb;d.transaction('m','readwrite').objectStore('m').put(b,k)};
+const mget=k=>new Promise(async r=>{const d=await idb;const q=d.transaction('m').objectStore('m').get(k);q.onsuccess=()=>r(q.result)});
+const fillM=()=>document.querySelectorAll('[data-m]').forEach(async e=>{if(e.src)return;const b=await mget(e.dataset.m);if(b)e.src=URL.createObjectURL(b)});
+const TH={violet:{p:'#4f46e5',pd:'#818cf8',g:['#4f46e5','#9333ea'],b:['#4f46e5','#9333ea'],hc:'#fff',me:'#e8e6ff',md:'#2a2b57'},
+orange:{p:'#ea580c',pd:'#fb923c',g:['#f97316','#ef4444'],b:['#f97316','#ef4444'],hc:'#fff',me:'#ffedd5',md:'#4a2a15'},
+green:{p:'#059669',pd:'#34d399',g:['#059669','#65a30d'],b:['#059669','#65a30d'],hc:'#fff',me:'#d1fae5',md:'#12372b'},
+blue:{p:'#2563eb',pd:'#60a5fa',g:['#2563eb','#0ea5e9'],b:['#2563eb','#0ea5e9'],hc:'#fff',me:'#dbeafe',md:'#172a4d'},
+pink:{p:'#db2777',pd:'#f472b6',g:['#ec4899','#8b5cf6'],b:['#ec4899','#8b5cf6'],hc:'#fff',me:'#fce7f3',md:'#4a1a33'},
+white:{p:'#374151',pd:'#9ca3af',g:['#ffffff','#eef2ff'],b:['#374151','#111827'],hc:'#111827',me:'#e5e7eb',md:'#2d2f3a',gd:['#1b1c36','#23244a'],hcd:'#eef0ff'}};
+function applyTheme(){const h=TH[D.th]||TH.violet,d=!!D.dark,g=d&&h.gd||h.g,s=document.body.style;
+ document.body.classList.toggle('dark',d);
+ s.setProperty('--pr',d?h.pd:h.p);s.setProperty('--g1',g[0]);s.setProperty('--g2',g[1]);s.setProperty('--b1',h.b[0]);s.setProperty('--b2',h.b[1]);
+ s.setProperty('--hc',d&&h.hcd||h.hc);s.setProperty('--me',d?h.md:h.me);s.setProperty('--ib',h.hc=='#fff'?'#ffffff33':'#00000014');
+ document.querySelector('meta[name=theme-color]').content=g[0]}
+const L={bn:{tN:'📝 নোট',tT:'📊 টেবিল',tR:'⏰ রিমাইন্ডার',tS:'📁 সেকশন',srch:'🔍 খুঁজুন...',wr:'✍️ নোট লিখুন...',recg:'🔴 রেকর্ড হচ্ছে... শেষে ➤ চাপুন',vrec:'🎙️ ভয়েস রেকর্ড',vstop:'⏹️ থামান',emp:'এখানে কিছু নেই ✨',empF:'এখানে কিছু নেই ✨<br>নিচে লিখে ➤ চাপুন',nT:'＋ নতুন টেবিল',nR:'＋ নতুন রিমাইন্ডার',nS:'＋ নতুন সেকশন',sP:'সেকশনের নাম দিন',sE:'নিজের সেকশন বানান, যেমন "অ্যাপ আইডিয়া"',cnt:'{0} টি',rc:'{0} সারি × {1} কলাম',pin:'📌 পিন করুন',unp:'📌 আনপিন',ed:'✏️ এডিট',del:'🗑️ ডিলিট',can:'বাতিল',eN:'নোট এডিট করুন',cd:'ডিলিট করবেন?',ph:'🖼️ ছবি',vd:'🎥 ভিডিও',nTb:'📊 নতুন টেবিল',rT:'⏰ রিমাইন্ডার',rP:'নোট লিখুন...',tm:'⏰ সময়',st:'⏰ সেট করুন',mic:'মাইক্রোফোনের অনুমতি দিন',stf:'আগে রেকর্ড থামান',pt:'সময় বেছে নিন',wv:'নোট লিখুন বা ভয়েস দিন',tnp:'📊 টেবিলের নাম (যেমন: রুটিন)',ar:'＋ সারি',ac:'＋ কলাম',sv:'💾 সেভ',unn:'নামহীন টেবিল',al:'🔔 অ্যালার্ম',na:'কোনো অ্যালার্ম সেট করা নেই',nah:'রিমাইন্ডারে সময় দিলে এখানে দেখা যাবে',fd:'✅ বেজে গেছে',nw:'🔔 এখনই বাজবে',dy:'দিন',hr:'ঘণ্টা',mn:'মিনিট',rm:'বাকি',s5:'😴 ৫ মিনিট পরে',s10:'😴 ১০ মিনিট পরে',ds:'✖ ডিসমিস',vn:'ভয়েস নোট',hm:'হোম',sg:'সেটিংস',sT:'⚙️ সেটিংস',th:'🎨 থিমের রং',dk:'🌙 ডার্ক মোড',on:'চালু',off:'বন্ধ',lg:'🌐 ভাষা',sn:'🔔 অ্যালার্মের সাউন্ড',sn_classic:'ক্লাসিক অ্যালার্ম',sn_digital:'ডিজিটাল',sn_bell:'ঘণ্টা',sn_siren:'সাইরেন',sn_soft:'মৃদু',sf:'ফোন থেকে সাউন্ড বাছুন',snh:'ফোনের রিংটোন বা অ্যালার্মের ফাইলও বাছতে পারেন। ডিসমিস না করা পর্যন্ত বাজতে থাকবে।',bk:'💾 ব্যাকআপ ডাউনলোড'},
+hi:{tN:'📝 नोट',tT:'📊 टेबल',tR:'⏰ रिमाइंडर',tS:'📁 सेक्शन',srch:'🔍 खोजें...',wr:'✍️ नोट लिखें...',recg:'🔴 रिकॉर्ड हो रहा है... पूरा होने पर ➤ दबाएँ',vrec:'🎙️ वॉइस रिकॉर्ड',vstop:'⏹️ रोकें',emp:'यहाँ कुछ नहीं है ✨',empF:'यहाँ कुछ नहीं है ✨<br>नीचे लिखकर ➤ दबाएँ',nT:'＋ नई टेबल',nR:'＋ नया रिमाइंडर',nS:'＋ नया सेक्शन',sP:'सेक्शन का नाम दें',sE:'अपना सेक्शन बनाएँ, जैसे "ऐप आइडिया"',cnt:'{0} आइटम',rc:'{0} पंक्ति × {1} स्तंभ',pin:'📌 पिन करें',unp:'📌 अनपिन',ed:'✏️ एडिट',del:'🗑️ डिलीट',can:'रद्द करें',eN:'नोट एडिट करें',cd:'डिलीट करें?',ph:'🖼️ फोटो',vd:'🎥 वीडियो',nTb:'📊 नई टेबल',rT:'⏰ रिमाइंडर',rP:'नोट लिखें...',tm:'⏰ समय',st:'⏰ सेट करें',mic:'माइक्रोफोन की अनुमति दें',stf:'पहले रिकॉर्डिंग रोकें',pt:'समय चुनें',wv:'नोट लिखें या आवाज़ दें',tnp:'📊 टेबल का नाम (जैसे: रूटीन)',ar:'＋ पंक्ति',ac:'＋ स्तंभ',sv:'💾 सेव',unn:'बिना नाम की टेबल',al:'🔔 अलार्म',na:'कोई अलार्म सेट नहीं है',nah:'रिमाइंडर में समय देने पर यहाँ दिखेगा',fd:'✅ बज चुका',nw:'🔔 अभी बजेगा',dy:'दिन',hr:'घंटे',mn:'मिनट',rm:'बाकी',s5:'😴 5 मिनट बाद',s10:'😴 10 मिनट बाद',ds:'✖ बंद करें',vn:'वॉइस नोट',hm:'होम',sg:'सेटिंग्स',sT:'⚙️ सेटिंग्स',th:'🎨 थीम का रंग',dk:'🌙 डार्क मोड',on:'चालू',off:'बंद',lg:'🌐 भाषा',sn:'🔔 अलार्म की आवाज़',sn_classic:'क्लासिक अलार्म',sn_digital:'डिजिटल',sn_bell:'घंटी',sn_siren:'सायरन',sn_soft:'हल्की',sf:'फोन से आवाज़ चुनें',snh:'आप फोन की रिंगटोन या अलार्म की फ़ाइल भी चुन सकते हैं। बंद करने तक बजती रहेगी।',bk:'💾 बैकअप डाउनलोड'},
+en:{tN:'📝 Notes',tT:'📊 Tables',tR:'⏰ Reminders',tS:'📁 Sections',srch:'🔍 Search...',wr:'✍️ Write a note...',recg:'🔴 Recording... tap ➤ to finish',vrec:'🎙️ Record voice',vstop:'⏹️ Stop',emp:'Nothing here ✨',empF:'Nothing here ✨<br>Type below and tap ➤',nT:'＋ New table',nR:'＋ New reminder',nS:'＋ New section',sP:'Section name',sE:'Create your own section, e.g. "App ideas"',cnt:'{0} items',rc:'{0} rows × {1} columns',pin:'📌 Pin',unp:'📌 Unpin',ed:'✏️ Edit',del:'🗑️ Delete',can:'Cancel',eN:'Edit note',cd:'Delete this?',ph:'🖼️ Photo',vd:'🎥 Video',nTb:'📊 New table',rT:'⏰ Reminder',rP:'Write a note...',tm:'⏰ Time',st:'⏰ Set',mic:'Please allow microphone access',stf:'Stop recording first',pt:'Pick a time',wv:'Write a note or add a voice note',tnp:'📊 Table name (e.g. Routine)',ar:'＋ Row',ac:'＋ Column',sv:'💾 Save',unn:'Untitled table',al:'🔔 Alarm',na:'No alarms set',nah:'Reminders with a time will show up here',fd:'✅ Rang',nw:'🔔 Ringing now',dy:'d',hr:'h',mn:'min',rm:'left',s5:'😴 Snooze 5 min',s10:'😴 Snooze 10 min',ds:'✖ Dismiss',vn:'Voice note',hm:'Home',sg:'Settings',sT:'⚙️ Settings',th:'🎨 Theme color',dk:'🌙 Dark mode',on:'On',off:'Off',lg:'🌐 Language',sn:'🔔 Alarm sound',sn_classic:'Classic alarm',sn_digital:'Digital',sn_bell:'Bell',sn_siren:'Siren',sn_soft:'Soft',sf:'Pick a sound from phone',snh:'You can also pick your phone ringtone or alarm file. It keeps playing until you dismiss.',bk:'💾 Download backup'}};
+const tr=(k,...a)=>{let s=(L[D.lang]&&L[D.lang][k])||L.en[k]||k;a.forEach((x,i)=>s=s.replace('{'+i+'}',x));return s};
+function go(x){v=x;Q='';$('#q').value='';window.scrollTo(0,0);render()}
+const back=()=>go('secs');
+const HM=['notes','tables','rem','secs','sec'];
+function render(){
+ const hm=HM.includes(v),inS=v=='sec',fd=v=='notes'||inS;applyTheme();
+ $('#bk').style.display=inS?'':'none';$('#mode').textContent=D.dark?'☀️':'🌙';
+ $('#ttl').innerHTML=inS?'📁 '+esc(S):'ARG Note Space<small>Simple notes. Big ideas.</small>';
+ $('#q').style.display=hm?'':'none';$('#q').placeholder=tr('srch');
+ $('#chips').style.display=hm&&!inS?'flex':'none';
+ $('#chips').innerHTML=[['notes','tN'],['tables','tT'],['rem','tR'],['secs','tS']].map(c=>`<button class="chip ${v==c[0]?'on':''}" onclick="go('${c[0]}')">${tr(c[1])}</button>`).join('');
+ $('#dock').style.display=fd?'flex':'none';$('#tx').placeholder=rcOn?tr('recg'):tr('wr');
+ $('#nav').innerHTML=[['notes','🏠','hm'],['alarm','🔔','al'],['set','⚙️','sg']].map(n=>`<button class="${(n[0]=='notes'?hm:v==n[0])?'on':''}" onclick="go('${n[0]}')"><span>${n[1]}</span>${tr(n[2]).replace("🔔 ","")}</button>`).join('');
+ $('#main').innerHTML=({notes:feed,sec:feed,tables:tabs,rem:rems,secs:secsV,alarm:alarmV,set:setV})[v]();
+ fillM();if(fd){if(Q)window.scrollTo(0,0);else window.scrollTo(0,document.body.scrollHeight)}}
+const nextTh=()=>{const k=Object.keys(TH);D.th=k[(k.indexOf(D.th)+1)%k.length];save();render()};
+const theme=()=>{D.dark=D.dark?0:1;save();render()};
+const setTh=k=>{D.th=k;save();render()},setLg=l=>{D.lang=l;save();render()};
+const bub=i=>`<div class="bub" data-id="${i.id}" data-k="i">${i.pin?'📌 ':''}${i.k=='img'?`<img data-m="${i.m}">`:i.k=='vid'?`<video controls playsinline data-m="${i.m}"></video>`:i.k=='aud'?`<audio controls data-m="${i.m}"></audio>`:esc(i.text)}<small>${fmt(i.ts)}</small></div>`;
+const tCard=t=>`<div class="card" data-id="${t.id}" data-k="t">${t.pin?'📌 ':''}<b>📊 ${esc(t.name)}</b><p>${tr('rc',t.rows.length,t.rows[0].length)}</p></div>`;
+const none=()=>`<p class="empty">${tr('emp')}</p>`;
+function feed(){const sc=v=='sec'?S:'',m=x=>!Q||x.toLowerCase().includes(Q);
+ const l=D.items.filter(i=>(i.sec||'')==sc&&m(i.text||'')).sort((a,b)=>(b.pin?1:0)-(a.pin?1:0)||a.ts-b.ts);
+ const t2=v=='sec'?D.tables.filter(t=>t.sec==S&&m(t.name)):[];
+ return t2.map(tCard).join('')+l.map(bub).join('')||`<p class="empty">${tr('empF')}</p>`}
+function tabs(){return `<button class="big" onclick="editT()">${tr('nT')}</button>`+(D.tables.filter(t=>!t.sec&&(!Q||t.name.toLowerCase().includes(Q))).sort((a,b)=>(b.pin?1:0)-(a.pin?1:0)||b.ts-a.ts).map(tCard).join('')||none())}
+const rCard=r=>`<div class="card" data-id="${r.id}" data-k="r"><b>${r.aud?'🎙️ ':''}${esc((r.text||tr('vn')).slice(0,80))}</b><p>⏰ ${fmt(r.time)}${r.fired?' · ✅':''}</p></div>`;
+function rems(){return `<button class="big" onclick="editR()">${tr('nR')}</button>`+(D.rems.filter(r=>!Q||(r.text||'').toLowerCase().includes(Q)).sort((a,b)=>a.time-b.time).map(rCard).join('')||none())}
+const left=r=>{if(r.fired)return tr('fd');const m=Math.ceil((r.time-Date.now())/6e4);if(m<=0)return tr('nw');return'⏳ '+(m>=1440?Math.floor(m/1440)+' '+tr('dy')+' ':'')+(m%1440>=60?Math.floor(m%1440/60)+' '+tr('hr')+' ':'')+(m%60?m%60+' '+tr('mn')+' ':'')+tr('rm')};
+function alarmV(){return `<h3 style="margin:6px 0">${tr('al')}</h3>`+(D.rems.slice().sort((a,b)=>a.time-b.time).map(r=>`<div class="card" data-id="${r.id}" data-k="r"><b>${esc((r.text||tr('vn')).slice(0,60))}</b><p>${fmt(r.time)}</p><p><b>${left(r)}</b></p></div>`).join('')||`<p class="empty">${tr('na')}<br>${tr('nah')}</p>`)}
+const COL=['#4f46e5,#9333ea','#0ea5e9,#6366f1','#f97316,#e11d48','#10b981,#0ea5e9','#ec4899,#8b5cf6'];
+function secsV(){return `<button class="big" onclick="newSec()">${tr('nS')}</button><div class="grid">`+D.secs.filter(s=>!Q||s.toLowerCase().includes(Q)).map((s,i)=>`<div class="sc" data-id="${esc(s)}" data-k="s" style="background:linear-gradient(135deg,${COL[i%5]})"><b>📁</b>${esc(s)}<br><small>${tr('cnt',D.items.filter(x=>x.sec==s).length+D.tables.filter(x=>x.sec==s).length)}</small></div>`).join('')+'</div>'+(D.secs.length?'':`<p class="empty">${tr('sE')}</p>`)}
+function newSec(){const n=(prompt(tr('sP'))||'').trim();if(n&&!D.secs.includes(n)){D.secs.push(n);save();S=n;go('sec')}}
+function setV(){return `<h3 style="margin:6px 0">${tr('sT')}</h3><h4>${tr('th')}</h4><div class="sw">`+Object.keys(TH).map(k=>`<button class="dot ${D.th==k?'on':''}" style="background:linear-gradient(135deg,${TH[k].g[0]},${TH[k].b[1]})" onclick="setTh('${k}')"></button>`).join('')+`</div><h4>${tr('dk')}</h4><button class="opt ${D.dark?'on':''}" onclick="theme()">${D.dark?tr('on'):tr('off')}</button><h4>${tr('lg')}</h4>`+[['bn','বাংলা'],['hi','हिन्दी'],['en','English']].map(l=>`<button class="opt ${D.lang==l[0]?'on':''}" onclick="setLg('${l[0]}')">${l[1]}</button>`).join('')+`<h4>${tr('sn')}</h4>`+Object.keys(SN).map(k=>`<button class="opt ${D.snd==k?'on':''}" onclick="setSnd('${k}')">🔊 ${tr('sn_'+k)}</button>`).join('')+`<button class="opt ${D.snd=='file'?'on':''}" onclick="$('#fs').click()">📁 ${tr('sf')}${D.sndName?' ('+esc(D.sndName)+')':''}</button><p style="color:var(--mu);font-size:13px">${tr('snh')}</p><button class="opt" onclick="backup()">${tr('bk')}</button>`}
+const M=$('#main');M.oncontextmenu=()=>false;
+M.addEventListener('pointerdown',e=>{const c=e.target.closest('[data-k]');if(!c||e.target.closest('audio,video'))return;lpd=0;sx=e.clientX;sy=e.clientY;lp=setTimeout(()=>{lpd=1;sheet(c.dataset.id,c.dataset.k)},550)});
+M.addEventListener('pointermove',e=>{if(Math.abs(e.clientX-sx)+Math.abs(e.clientY-sy)>14)clearTimeout(lp)});
+['pointerup','pointercancel'].forEach(n=>M.addEventListener(n,()=>clearTimeout(lp)));
+M.addEventListener('click',e=>{const c=e.target.closest('[data-k]');if(!c||e.target.closest('audio,video'))return;if(lpd){lpd=0;return}const k=c.dataset.k;if(k=='t')editT(c.dataset.id);else if(k=='r')editR(c.dataset.id);else if(k=='s'){S=c.dataset.id;go('sec')}});
+const
