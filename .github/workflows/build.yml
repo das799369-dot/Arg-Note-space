@@ -1,0 +1,55 @@
+name: Build APK
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      CI: true
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - name: Prepare app
+        run: |
+          echo '{"name":"argnotes","version":"1.0.0"}' > package.json
+          npm i @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6 @capacitor/local-notifications@6
+          sed -i 's#</body>#<script src="native.js"></script></body>#' www/index.html
+          npx cap init "ARG Notes" com.arg.notes --web-dir www
+          npx cap add android
+      - name: Alarm sound and permissions
+        run: |
+          mkdir -p android/app/src/main/res/raw
+          python3 - <<'PY'
+          import wave,math
+          r=8000
+          d=bytearray()
+          for sec in range(30):
+              for i in range(r):
+                  t=i/r
+                  on=(t%0.25)<0.18 and t<0.68
+                  d.append(128+int(115*math.sin(2*math.pi*1000*t)) if on else 128)
+          w=wave.open('android/app/src/main/res/raw/alarm.wav','wb')
+          w.setnchannels(1);w.setsampwidth(1);w.setframerate(r);w.writeframes(bytes(d));w.close()
+          PY
+          sed -i 's#<application#<uses-permission android:name="android.permission.USE_EXACT_ALARM"/><uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM"/><uses-permission android:name="android.permission.POST_NOTIFICATIONS"/><uses-permission android:name="android.permission.VIBRATE"/><uses-permission android:name="android.permission.WAKE_LOCK"/><uses-permission android:name="android.permission.RECORD_AUDIO"/><uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS"/><application#' android/app/src/main/AndroidManifest.xml
+          npx cap sync android
+      - name: Build
+        run: |
+          cd android
+          chmod +x gradlew
+          ./gradlew assembleDebug
+      - uses: softprops/action-gh-release@v2
+        with:
+          tag_name: apk-${{ github.run_number }}
+          name: ARG Notes APK ${{ github.run_number }}
+          files: android/app/build/outputs/apk/debug/app-debug.apk
