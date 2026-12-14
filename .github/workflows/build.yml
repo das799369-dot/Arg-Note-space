@@ -5,6 +5,9 @@ on:
   workflow_dispatch:
 permissions:
   contents: write
+concurrency:
+  group: build
+  cancel-in-progress: true
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -19,15 +22,80 @@ jobs:
         with:
           distribution: temurin
           java-version: 17
+      - uses: actions/cache@v4
+        with:
+          path: ~/.android/debug.keystore
+          key: arg-debug-keystore-v1
       - name: Prepare app
         run: |
           echo '{"name":"argnotes","version":"1.0.0"}' > package.json
           npm i @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6 @capacitor/local-notifications@6
-          sed -i 's#</body>#<script src="native.js"></script></body>#' www/index.html
-          npx cap init "ARG Notes" com.arg.notes --web-dir www
+          python3 - <<'PY'
+          p='www/index.html'
+          s=open(p,encoding='utf8').read()
+          dbg="<script>window.onerror=function(m,u,l,c){var d=document.createElement('pre');d.style.cssText='position:fixed;top:30px;left:0;right:0;z-index:99999;background:#fff;color:#c00;font-size:12px;padding:8px;white-space:pre-wrap';d.textContent='ERR: '+m+' @'+l+':'+c;document.documentElement.appendChild(d)}</script>\n"
+          s=s.replace('<script>\n',dbg+'<script>\n',1)
+          s=s.replace('</body>','<script src="native.js"></script></body>')
+          open(p,'w',encoding='utf8').write(s)
+          PY
+          npx cap init "Arg Note Space" com.arg.notes --web-dir www
           npx cap add android
-      - name: Alarm sound and permissions
+      - name: Icon, alarm sound and permissions
         run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq python3-pil
+          python3 - <<'PY'
+          from PIL import Image, ImageDraw
+          import os
+          R='android/app/src/main/res/'
+          def grad(n):
+              im=Image.new('RGB',(n,n));px=im.load()
+              for y in range(n):
+                  for x in range(n):
+                      t=(x+y)/(2*n)
+                      px[x,y]=(int(79+(147-79)*t),int(70+(51-70)*t),int(229+(234-229)*t))
+              return im
+          def fg(n):
+              s=4;N=432*s
+              im=Image.new('RGBA',(N,N),(0,0,0,0));d=ImageDraw.Draw(im)
+              u=s
+              d.rounded_rectangle((126*u,112*u,306*u,332*u),24*u,fill=(0,0,0,50))
+              d.rounded_rectangle((120*u,104*u,300*u,322*u),24*u,fill=(255,255,255,255))
+              d.rounded_rectangle((120*u,104*u,300*u,142*u),24*u,fill=(236,233,255,255))
+              d.rectangle((120*u,126*u,300*u,142*u),fill=(236,233,255,255))
+              for i in range(4):
+                  cx=(150+i*40)*u
+                  d.rounded_rectangle((cx-7*u,92*u,cx+7*u,128*u),7*u,fill=(147,51,234,255))
+              for i in range(4):
+                  y=(172+i*34)*u
+                  d.rounded_rectangle((148*u,y,(262 if i<3 else 214)*u,y+9*u),4*u,fill=(160,150,235,255))
+              d.polygon([(300*u,232*u),(326*u,206*u),(364*u,244*u),(338*u,270*u)],fill=(249,115,22,255))
+              d.polygon([(338*u,270*u),(364*u,244*u),(372*u,236*u),(378*u,250*u),(350*u,282*u)],fill=(253,224,71,255))
+              d.polygon([(300*u,232*u),(338*u,270*u),(284*u,296*u)],fill=(253,230,180,255))
+              d.polygon([(284*u,296*u),(300*u,264*u),(316*u,280*u)],fill=(55,48,163,255))
+              d.polygon([(326*u,206*u),(334*u,198*u),(372*u,236*u),(364*u,244*u)],fill=(236,72,153,255))
+              return im.resize((n,n),Image.LANCZOS)
+          def sv(im,p):
+              os.makedirs(os.path.dirname(p),exist_ok=True);im.save(p)
+          fgs={'mdpi':108,'hdpi':162,'xhdpi':216,'xxhdpi':324,'xxxhdpi':432}
+          lg={'mdpi':48,'hdpi':72,'xhdpi':96,'xxhdpi':144,'xxxhdpi':192}
+          for k,n in fgs.items():
+              d=R+'mipmap-'+k+'/'
+              sv(fg(n),d+'ic_launcher_foreground.png');sv(grad(n),d+'ic_launcher_bg.png')
+              m=lg[k];b=grad(m).convert('RGBA');z=int(m*1.25);ff=fg(z);o=(z-m)//2
+              out=Image.alpha_composite(b,ff.crop((o+m//12,o,o+m+m//12,o+m)))
+              mk=Image.new('L',(m*4,m*4),0);ImageDraw.Draw(mk).rounded_rectangle((0,0,m*4-1,m*4-1),m*4//5,fill=255);mk=mk.resize((m,m),Image.LANCZOS)
+              o1=out.copy();o1.putalpha(mk);sv(o1,d+'ic_launcher.png')
+              mk2=Image.new('L',(m*4,m*4),0);ImageDraw.Draw(mk2).ellipse((0,0,m*4-1,m*4-1),fill=255);mk2=mk2.resize((m,m),Image.LANCZOS)
+              o2=out.copy();o2.putalpha(mk2);sv(o2,d+'ic_launcher_round.png')
+          for root,_,fl in os.walk(R):
+              if 'splash.png' in fl:
+                  p=os.path.join(root,'splash.png');w,h=Image.open(p).size
+                  bg=grad(max(w,h)).crop((0,0,w,h)).convert('RGBA');n=int(min(w,h)*0.8);lo=fg(n)
+                  bg.alpha_composite(lo,((w-n)//2,(h-n)//2));bg.convert('RGB').save(p)
+          x='<?xml version="1.0" encoding="utf-8"?>\n<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">\n<background android:drawable="@mipmap/ic_launcher_bg"/>\n<foreground android:drawable="@mipmap/ic_launcher_foreground"/>\n</adaptive-icon>\n'
+          for f in ('ic_launcher.xml','ic_launcher_round.xml'):open(R+'mipmap-anydpi-v26/'+f,'w').write(x)
+          PY
           mkdir -p android/app/src/main/res/raw
           python3 - <<'PY'
           import wave,math
@@ -51,5 +119,5 @@ jobs:
       - uses: softprops/action-gh-release@v2
         with:
           tag_name: apk-${{ github.run_number }}
-          name: ARG Notes APK ${{ github.run_number }}
+          name: Arg Note Space APK ${{ github.run_number }}
           files: android/app/build/outputs/apk/debug/app-debug.apk
